@@ -1,0 +1,55 @@
+<div id="pwa-install-modal" style="display:none; position:fixed; bottom:24px; right:24px; z-index:9999; background:#111827; color:#fff; padding:16px 20px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.35); max-width:340px;">
+  <div style="font-weight:600; margin-bottom:6px;">Install Dev Babul App</div>
+  <div style="font-size:14px; color:#cbd5e1; margin-bottom:14px;">
+    Open this site directly from your desktop like a native app.
+  </div>
+  <div style="display:flex; gap:8px; justify-content:flex-end;">
+    <button id="pwa-dismiss-btn" type="button" style="padding:8px 12px; border-radius:8px; border:1px solid #334155; background:transparent; color:#cbd5e1; cursor:pointer;">Later</button>
+    <button id="pwa-install-btn" type="button" style="padding:8px 14px; border-radius:8px; border:0; background:#2563eb; color:#fff; font-weight:600; cursor:pointer;">Install</button>
+  </div>
+</div>
+<script>
+    let deferredPrompt = null;
+  const modal = document.getElementById("pwa-install-modal");
+  const installBtn = document.getElementById("pwa-install-btn");
+  const dismissBtn = document.getElementById("pwa-dismiss-btn");
+
+  const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(console.error);
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    // Prevent the mini-infobar on mobile/some setups if desired
+    e.preventDefault();
+    deferredPrompt = e;
+
+    if (isDesktop && !isStandalone) {
+      modal.style.display = "block";
+    }
+  });
+
+  installBtn.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    modal.style.display = "none";
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    console.log("PWA install outcome:", outcome);
+  });
+
+  dismissBtn.addEventListener("click", () => {
+    modal.style.display = "none";
+  });
+
+  window.addEventListener("appinstalled", () => {
+    modal.style.display = "none";
+    deferredPrompt = null;
+  });
+</script>
