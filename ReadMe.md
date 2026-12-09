@@ -1,11 +1,11 @@
-# Official Portfolio — **devbabul.github.io**
+# Official Portfolio — **devbabul.vercel.app**
 
 A fast, elegant personal site for **Babul Khan** — Graphic Designer, Web Developer & Presentation Designer. Showcases skills, services, portfolio, testimonials, and a contact form in a clean single-page experience.
 
-[![Live Preview](https://devbabul.github.io/assets/img/Live_Preview_Thumbnail.jpg)](https://devbabul.github.io/)
+[![Live Preview](https://devbabul.vercel.app/assets/img/Live_Preview_Thumbnail.jpg)](https://devbabul.github.io/)
 
 > 🔗 **Live site:** https://devbabul.vercel.app  
-> 🌐 **(Optional) GitHub Pages:** https://devbabul.github.io  
+> 🌐 **(Optional) GitHub Pages:** https://devbabul.vercel.app
 > 🖥️ **(Website):** https://www.devbabul.live <br>  
 > 🧑🏻‍💻 **(Cat Profile):** Scan below QR Code  
 
