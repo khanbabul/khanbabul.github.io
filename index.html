@@ -963,7 +963,16 @@
 <script src="./sw.js"></script>
 <script src="forscript.js"></script>
 
-
+  <!-- verification-portal -->
+<script>
+  (function () {
+    const ref = new URLSearchParams(window.location.search).get("reference");
+    if (ref && ref.trim()) {
+      window.location.replace("/verify/?reference=" + encodeURIComponent(ref.trim()));
+    }
+  })();
+</script>
+  
 </body>
 
 </html>
