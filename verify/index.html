@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Verification | Babul Graphics Limited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-page: #f2f3f5;
+      --bg-sheet: #ffffff;
+      --bg-subtle: #f8f9fa;
+      --ink-primary: #141619;
+      --ink-secondary: #4b5563;
+      --ink-muted: #6b7280;
+      --border-light: #e5e7eb;
+      --border-strong: #d1d5db;
+      --accent-dark: #111827;
+      --accent-brand: #b91c1c;
+      --status-ok-bg: #f0fdf4;
+      --status-ok-border: #bbf7d0;
+      --status-ok-text: #166534;
+      --status-err-bg: #fef2f2;
+      --status-err-border: #fecaca;
+      --status-err-text: #991b1b;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', Tahoma, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Letterhead Document Sheet */
+    .sheet {
+      width: 100%;
+      max-width: 720px;
+      background-color: var(--bg-sheet);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Letterhead Header */
+    .letterhead-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px 36px 24px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+      margin-top: 2px;
+    }
+
+    .portal-tag {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .portal-tag span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .portal-tag strong {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    /* Main Content Area */
+    .sheet-body {
+      padding: 32px 36px;
+    }
+
+    .state-panel {
+      display: none;
+    }
+
+    .state-panel.is-active {
+      display: block;
+    }
+
+    /* Status Banner */
+    .status-banner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: 3px;
+      margin-bottom: 28px;
+      border: 1px solid transparent;
+    }
+
+    .status-banner.verified {
+      background-color: var(--status-ok-bg);
+      border-color: var(--status-ok-border);
+      color: var(--status-ok-text);
+    }
+
+    .status-banner.invalid {
+      background-color: var(--status-err-bg);
+      border-color: var(--status-err-border);
+      color: var(--status-err-text);
+    }
+
+    .status-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .status-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .status-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .status-desc {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .ref-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      background-color: rgba(255, 255, 255, 0.75);
+      border: 1px solid currentColor;
+      border-radius: 2px;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    /* Section Heading */
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 4px;
+    }
+
+    /* Employee Details Table */
+    .record-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .record-table tr {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .record-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .record-table th,
+    .record-table td {
+      padding: 13px 6px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.88rem;
+    }
+
+    .record-table th {
+      width: 36%;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .record-table td {
+      width: 64%;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .record-table td.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* Verification Meta & Actions */
+    .record-meta {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .meta-note {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      background-color: var(--bg-sheet);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--ink-primary);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-dark);
+      color: #ffffff;
+      border: 1px solid var(--accent-dark);
+    }
+
+    .btn-primary:hover {
+      background-color: #272d38;
+    }
+
+    /* Empty / Manual Lookup  */
+    .lookup-box {
+      padding: 8px 0 4px;
+    }
+
+    .lookup-box h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .lookup-box p {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      margin-bottom: 20px;
+    }
+
+    .lookup-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .lookup-input {
+      flex: 1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      padding: 10px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      color: var(--ink-primary);
+      background-color: var(--bg-sheet);
+      outline: none;
+    }
+
+    .lookup-input:focus {
+      border-color: var(--accent-dark);
+    }
+
+    /* Letterhead Footer */
+    .letterhead-footer {
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      padding: 18px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .letterhead-footer a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .letterhead-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 10px 32px;
+      }
+
+      .letterhead-header,
+      .sheet-body,
+      .letterhead-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .letterhead-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .portal-tag {
+        text-align: left;
+      }
+
+      .status-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .ref-pill {
+        align-self: flex-start;
+      }
+
+      .record-table th,
+      .record-table td {
+        display: block;
+        width: 100%;
+        padding: 4px 0;
+      }
+
+      .record-table tr {
+        display: block;
+        padding: 10px 0;
+      }
+
+      .record-table th {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--ink-muted);
+      }
+
+      .lookup-form {
+        flex-direction: column;
+      }
+    }
+
+    /* Clean Print Output */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .sheet {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="sheet">
+    <!-- Letterhead Header -->
+    <header class="letterhead-header">
+      <div class="brand-block">
+        <img src="/verify/assets/logo.svg" alt="Babul Graphics Limited Logo" class="brand-logo" />
+        <div class="brand-text">
+          <h1>Babul Graphics Limited</h1>
+          <p>Official Employment Verification Portal</p>
+        </div>
+      </div>
+      <div class="portal-tag">
+        <span>Document Registry</span>
+        <strong>HR &amp; Records</strong>
+      </div>
+    </header>
+
+    <!-- Main Body -->
+    <div class="sheet-body">
+
+      <!-- State 1: Verified Record -->
+      <section id="state-verified" class="state-panel" aria-live="polite">
+        <div class="status-banner verified">
+          <div class="status-left">
+            <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <div>
+              <div class="status-title">Verified Employee Record</div>
+              <div class="status-desc">This document is authentic and matches our official HR registry.</div>
+            </div>
+          </div>
+          <span id="ref-code" class="ref-pill"></span>
+        </div>
+
+        <div class="section-label">Employee Particulars</div>
+        <table class="record-table">
+          <tbody>
+            <tr>
+              <th scope="row">Employee ID</th>
+              <td id="emp-id" class="mono"></td>
+            </tr>
+            <tr>
+              <th scope="row">Name</th>
+              <td id="emp-name"></td>
+            </tr>
+            <tr>
+              <th scope="row">Father's Name</th>
+              <td id="emp-father"></td>
+            </tr>
+            <tr>
+              <th scope="row">CNIC</th>
+              <td id="emp-cnic" class="mono"></td>
+            </tr>
+            <tr>
+              <th scope="row">DOB</th>
+              <td id="emp-dob"></td>
+            </tr>
+            <tr>
+              <th scope="row">Designation</th>
+              <td id="emp-designation"></td>
+            </tr>
+            <tr>
+              <th scope="row">Tenure</th>
+              <td id="emp-tenure"></td>
+            </tr>
+            <tr>
+              <th scope="row">Character</th>
+              <td id="emp-character"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="record-meta">
+          <div class="meta-note">
+            Verified via Babul Graphics Limited Digital Registry &middot; <span id="verified-at"></span>
+          </div>
+          <button type="button" class="btn btn-outline no-print" onclick="window.print()">
+            Print Verification
+          </button>
+        </div>
+      </section>
+
+      <!-- State 2: Record Not Found -->
+      <section id="state-not-found" class="state-panel" aria-live="polite">
+        <div class="status-banner invalid">
+          <div class="status-left">
+            <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="15" y1="9" x2="9" y2="15"></line>
+              <line x1="9" y1="9" x2="15" y2="15"></line>
+            </svg>
+            <div>
+              <div class="status-title">Record Not Found</div>
+              <div class="status-desc">No matching employee record was found for the provided reference.</div>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size: 0.85rem; color: var(--ink-secondary); margin-bottom: 20px;">
+          Queried reference: <strong id="invalid-ref" style="font-family: monospace; color: var(--ink-primary);"></strong>
+        </p>
+
+        <a href="/verify/" class="btn btn-outline no-print">Try Another Reference</a>
+      </section>
+
+      <!-- State 3: Default / Manual Lookup (No URL Parameter) -->
+      <section id="state-empty" class="state-panel" aria-live="polite">
+        <div class="lookup-box">
+          <h2>Verify an Employment Record</h2>
+          <p>Scan the QR code printed on an official Babul Graphics Limited letter, or enter the reference code below to verify authenticity.</p>
+          <form id="lookup-form" class="lookup-form" autocomplete="off">
+            <input
+              id="lookup-input"
+              type="text"
+              class="lookup-input"
+              placeholder="e.g. BGL-WD-26-019-KHADIJA-AFZAAL"
+              required
+            />
+            <button type="submit" class="btn btn-primary">Verify</button>
+          </form>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Letterhead Footer -->
+    <footer class="letterhead-footer">
+      <span>&copy; Babul Graphics Limited. All rights reserved.</span>
+      <span>For HR inquiries: <a href="mailto:hr@babulgraphics.com">hr@babulgraphics.com</a></span>
+    </footer>
+  </main>
+
+  <script src="/verify/js/employees.js"></script>
+  <script src="/verify/js/verify.js"></script>
+</body>
+</html>
