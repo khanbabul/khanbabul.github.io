@@ -13,19 +13,19 @@
       --bg-page: #f2f3f5;
       --bg-sheet: #ffffff;
       --bg-subtle: #f8f9fa;
-      --ink-primary: #141619;
-      --ink-secondary: #4b5563;
-      --ink-muted: #6b7280;
+      --ink-primary: #FFB727;
+      --ink-secondary: #3B434A;
+      --ink-muted: #3B434A;
       --border-light: #e5e7eb;
       --border-strong: #d1d5db;
-      --accent-dark: #111827;
-      --accent-brand: #b91c1c;
-      --status-ok-bg: #f0fdf4;
-      --status-ok-border: #bbf7d0;
-      --status-ok-text: #166534;
-      --status-err-bg: #fef2f2;
-      --status-err-border: #fecaca;
-      --status-err-text: #991b1b;
+      --accent-dark: #FFB727;
+      --accent-brand: #FFB727;
+      --status-ok-bg: #FFF4DF;
+      --status-ok-border: #FFF4DF;
+      --status-ok-text: #FFB727;
+      --status-err-bg: #FFF4DF;
+      --status-err-border: #FFF4DF;
+      --status-err-text: #FFB727;
     }
 
     *,
@@ -81,6 +81,7 @@
       flex-shrink: 0;
       object-fit: contain;
       display: block;
+      color: #FFB727;
     }
 
     .brand-text h1 {
@@ -101,11 +102,12 @@
     }
 
     .portal-tag {
-      text-align: right;
+      text-align: center;
       flex-shrink: 0;
     }
 
     .portal-tag span {
+      text-align: center;
       display: block;
       font-size: 0.7rem;
       font-weight: 600;
@@ -128,6 +130,10 @@
     .state-panel {
       display: none;
     }
+
+    .state-panel .lookup-box .btn:hover{
+      color: #FFB727;
+    } 
 
     .state-panel.is-active {
       display: block;
@@ -295,7 +301,7 @@
     }
 
     .btn-primary:hover {
-      background-color: #272d38;
+      background-color: #FFF4DF;
     }
 
     /* Empty / Manual Lookup  */
@@ -319,6 +325,10 @@
     .lookup-form {
       display: flex;
       gap: 10px;
+    }
+
+    .lookup-form input:active::placeholder {
+      color: #FFB727;
     }
 
     .lookup-input {
@@ -381,7 +391,7 @@
       }
 
       .portal-tag {
-        text-align: left;
+        text-align: center;
       }
 
       .status-banner {
@@ -448,10 +458,10 @@
           <p>Official Employment Verification Portal</p>
         </div>
       </div>
-      <div class="portal-tag">
+      <!-- <div class="portal-tag">
         <span>Document Registry</span>
         <strong>HR &amp; Records</strong>
-      </div>
+      </div> -->
     </header>
 
     <!-- Main Body -->
@@ -567,7 +577,7 @@
     <!-- Letterhead Footer -->
     <footer class="letterhead-footer">
       <span>&copy; Babul Graphics Limited. All rights reserved.</span>
-      <span>For HR inquiries: <a href="mailto:hr@babulgraphics.com">hr@babulgraphics.com</a></span>
+      <span>For HR inquiries: <a href="babuldurrani@gmail.com">babuldurrani@gmail.com</a></span>
     </footer>
   </main>
 
